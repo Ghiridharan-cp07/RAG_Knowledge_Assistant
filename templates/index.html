@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ask questions about your company's knowledge documents and explore the supporting sources.">
+  <title>RAG Knowledge Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+  <script src="{{ url_for('static', path='/js/app.js') }}" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6v14M3 4.5c3-1 6-.5 9 1.5 3-2 6-2.5 9-1.5v14c-3-1-6-.5-9 1.5-3-2-6-2.5-9-1.5z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#question">Skip to question</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="RAG Knowledge Assistant home">
+        <span class="brand-mark"><svg class="icon"><use href="#book"/></svg></span>
+        <span><span class="brand-title">RAG Knowledge Assistant</span><span class="brand-description">Your company knowledge, one question away.</span></span>
+      </a>
+      <div class="backend-status" id="backend-status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-label">Connecting</span></div>
+    </div>
+  </header>
+  <main class="page">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR WORKPLACE KNOWLEDGE</p>
+      <h1 id="welcome-title">The answer <span>starts here.</span></h1>
+      <p>Ask about company policies, approvals and day-to-day procedures.<br class="desktop-break"> Explore the available sources alongside each answer.</p>
+    </section>
+    <div class="workspace">
+      <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title">
+        <div class="chat-toolbar">
+          <div class="chat-heading"><span class="assistant-mark small"><svg class="icon"><use href="#spark"/></svg></span><div><h2 id="chat-title">Ask your assistant</h2><p>A little less searching. A little more clarity.</p></div></div>
+          <button class="clear-button" id="clear-chat" type="button" aria-label="Clear chat" disabled><svg class="icon" aria-hidden="true"><use href="#clear"/></svg><span>Clear chat</span></button>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration"><svg class="icon"><use href="#book"/></svg><span class="illustration-spark">+</span></div>
+          <h3>What would you like to know?</h3>
+          <p>Start with a question, or choose a suggestion.<br>Your answers and sources will appear here.</p>
+        </div>
+        <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div>
+        <div class="composer-wrap">
+          <form id="question-form" novalidate>
+            <label class="sr-only" for="question">Your question about company documents</label>
+            <div class="composer">
+              <textarea id="question" name="question" rows="2" maxlength="4000" placeholder="Ask a question about your company documents…" aria-describedby="input-hint form-error"></textarea>
+              <button id="submit-question" class="submit-button" type="submit" disabled><span class="spinner" aria-hidden="true"></span><span id="submit-label">Ask assistant</span><svg class="icon button-arrow"><use href="#arrow"/></svg></button>
+            </div>
+            <div class="composer-caption"><span id="input-hint">Enter to ask <span class="hint-divider">·</span> Shift + Enter for a new line</span><span class="input-limit">Up to 4,000 characters</span></div>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+      </section>
+      <aside class="suggestions-panel" aria-labelledby="suggestions-title">
+        <div class="suggestions-heading"><span class="section-kicker">A PLACE TO START</span><h2 id="suggestions-title">Frequently asked</h2><p>Choose a question to ask the assistant.</p></div>
+        <div class="suggestion-list">
+          {% for item in suggestions %}
+          <button class="suggestion" type="button" data-question="{{ item.question }}"><span class="suggestion-top"><span class="suggestion-topic">{{ item.topic }}</span><svg class="icon"><use href="#arrow"/></svg></span><span class="suggestion-question">{{ item.question }}</span></button>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+    <footer class="page-footer"><svg class="icon"><use href="#file"/></svg><p>Check the sources for approval status, conditions and exceptions.</p></footer>
+    <noscript><p class="form-error">Enable JavaScript to submit questions and view answers.</p></noscript>
+  </main>
+</body>
+</html>
