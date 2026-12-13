@@ -1,0 +1,17 @@
+sentence-transformers>=3.0.0
+qdrant-client>=1.9.0
+requests>=2.31.0
+pypdf>=4.2.0
+python-docx>=1.1.0
+openpyxl>=3.1.0
+beautifulsoup4>=4.12.0
+python-pptx>=0.6.23
+fastapi==0.162.0
+uvicorn==0.54.0
+jinja2>=3.1.6,<4
+langfuse==5.1.0
+python-dotenv==1.2.2
+guardrails-ai==0.11.0
+guardrails-ai-regex-match==0.1.0
+# Keep the installed embedding stack compatible with Guardrails' LiteLLM dependency.
+litellm==1.103.10
